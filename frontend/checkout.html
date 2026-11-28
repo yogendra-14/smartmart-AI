@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | SmartMart AI</title>
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+
+<header class="navbar">
+    <h2>SmartMart<span>AI</span></h2>
+    <a href="cart.html">← Back to Cart</a>
+</header>
+
+<main class="checkout-container">
+
+    <h1>Complete Your Order 🛒</h1>
+    <p class="subtitle">Enter your delivery details below.</p>
+
+    <div class="checkout-grid">
+
+        <!-- DELIVERY INFORMATION -->
+        <section class="form-card">
+
+            <h2>Delivery Information</h2>
+
+            <form id="checkout-form">
+
+                <label for="customer">Full Name</label>
+                <input type="text" id="customer"
+                    placeholder="Enter your full name" required>
+
+                <label for="phone">Mobile Number</label>
+                <input type="tel" id="phone"
+                    placeholder="10-digit mobile number"
+                    pattern="[6-9][0-9]{9}"
+                    maxlength="10" required>
+
+                <label for="email">Email Address</label>
+                <input type="email" id="email"
+                    placeholder="Enter your email" required>
+
+                <label for="address">Delivery Address</label>
+                <textarea id="address"
+                    placeholder="House number, street, city, pincode"
+                    rows="4" required></textarea>
+
+                <button type="submit" class="checkout-btn">
+                    Continue to Payment →
+                </button>
+
+            </form>
+
+        </section>
+
+        <!-- ORDER SUMMARY -->
+        <section class="summary-card">
+
+            <h2>Order Summary</h2>
+
+            <div id="order-items">
+                Loading products...
+            </div>
+
+            <hr>
+
+            <div class="order-item">
+                <span>Subtotal</span>
+                <strong id="subtotal">₹0</strong>
+            </div>
+
+            <div class="order-item">
+                <span>Delivery Fee</span>
+                <strong id="delivery">₹0</strong>
+            </div>
+
+            <div class="order-item">
+                <span>Discount</span>
+                <strong id="discount">₹0</strong>
+            </div>
+
+            <hr>
+
+            <div class="total">
+                <span>Total Amount</span>
+                <strong>₹<span id="grand-total">0</span></strong>
+            </div>
+
+            <p>🔒 Secure Shopping Experience</p>
+
+        </section>
+
+    </div>
+
+</main>
+
+<footer>
+    © 2026 SmartMart AI | Smart Shopping. Smarter Living.
+</footer>
+
+<script>
+
+// GET CART DATA
+const cart = JSON.parse(
+    localStorage.getItem("smartmartCart") || "[]"
+);
+
+// HTML ELEMENTS
+const orderItems = document.getElementById("order-items");
+const checkoutButton = document.querySelector(".checkout-btn");
+
+let subtotal = 0;
+let delivery = 0;
+let discount = 0;
+let total = 0;
+
+// DISPLAY ORDER SUMMARY
+function displayOrder() {
+
+    orderItems.innerHTML = "";
+
+    subtotal = 0;
+
+    if (cart.length === 0) {
+
+        orderItems.textContent = "Your cart is empty.";
+
+        checkoutButton.disabled = true;
+
+        updateSummary();
+
+        return;
+    }
+
+    cart.forEach(item => {
+
+        const price = Number(item.price);
+        const quantity = Number(item.quantity);
+
+        if (!Number.isFinite(price) ||
+            !Number.isInteger(quantity) ||
+            price < 0 || quantity <= 0) {
+            return;
+        }
+
+        const itemTotal = price * quantity;
+
+        subtotal += itemTotal;
+
+        const row = document.createElement("div");
+        row.className = "order-item";
+
+        const name = document.createElement("span");
+        name.textContent = item.name + " × " + quantity;
+
+        const amount = document.createElement("strong");
+        amount.textContent = "₹" + itemTotal;
+
+        row.append(name, amount);
+
+        orderItems.appendChild(row);
+
+    });
+
+    delivery = subtotal > 0 ? 40 : 0;
+
+    discount = 0;
+
+    updateSummary();
+
+}
+
+// UPDATE TOTAL AMOUNT
+function updateSummary() {
+
+    total = subtotal + delivery - discount;
+
+    document.getElementById("subtotal").textContent =
+        "₹" + subtotal;
+
+    document.getElementById("delivery").textContent =
+        "₹" + delivery;
+
+    document.getElementById("discount").textContent =
+        "₹" + discount;
+
+    document.getElementById("grand-total").textContent =
+        total;
+
+}
+
+// LOAD SUMMARY
+displayOrder();
+
+// SUBMIT CHECKOUT FORM
+document.getElementById("checkout-form")
+.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (cart.length === 0 || total <= 0) {
+
+        alert("Your cart is empty!");
+
+        return;
+    }
+
+    // CUSTOMER DETAILS
+    const customer = {
+
+        name: document.getElementById("customer").value.trim(),
+
+        phone: document.getElementById("phone").value.trim(),
+
+        email: document.getElementById("email").value.trim(),
+
+        address: document.getElementById("address").value.trim()
+
+    };
+
+    // SAVE CUSTOMER INFORMATION
+    localStorage.setItem(
+        "smartmartCustomer",
+        JSON.stringify(customer)
+    );
+
+    // SAVE ORDER TOTAL
+    sessionStorage.setItem(
+        "orderTotal",
+        total
+    );
+
+    // SAVE ORDER PRODUCTS
+    localStorage.setItem(
+        "smartmartOrder",
+        JSON.stringify(cart)
+    );
+
+    // SAVE PRICE DETAILS
+    sessionStorage.setItem(
+        "orderSubtotal",
+        subtotal
+    );
+
+    sessionStorage.setItem(
+        "deliveryFee",
+        delivery
+    );
+
+    // GO TO PAYMENT
+    window.location.href = "payment.html";
+
+});
+
+</script>
+
+</body>
+</html>

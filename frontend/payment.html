@@ -1,0 +1,575 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Payment | SmartMart AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f4f8f5;
+            color: #25352c;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+        }
+
+        .logo {
+            font-size: 25px;
+            font-weight: 800;
+            color: #178b50;
+        }
+
+        .logo span {
+            color: #9acb3c;
+        }
+
+        .navbar a {
+            color: #178b50;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 850px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        .page-title {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .page-title h1 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .page-title p {
+            color: #849087;
+            font-size: 14px;
+        }
+
+        .payment-card {
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.05);
+        }
+
+        .section-title {
+            font-size: 19px;
+            margin-bottom: 20px;
+        }
+
+        .order-summary {
+            background: #f7faf7;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 30px;
+        }
+
+        .order-item {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            padding: 10px 0;
+            font-size: 14px;
+            border-bottom: 1px solid #e9eee9;
+        }
+
+        .total-row {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            font-size: 18px;
+            font-weight: bold;
+            color: #178b50;
+        }
+
+        .customer-info {
+            margin-bottom: 30px;
+        }
+
+        .customer-info p {
+            font-size: 14px;
+            margin: 10px 0;
+            color: #65736a;
+        }
+
+        .payment-option {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            padding: 17px;
+            border: 1px solid #e1e9e2;
+            border-radius: 10px;
+            margin-bottom: 13px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .payment-option:hover {
+            border-color: #178b50;
+            background: #f5fbf6;
+        }
+
+        .payment-option input {
+            accent-color: #178b50;
+            width: 17px;
+            height: 17px;
+        }
+
+        .payment-option strong {
+            font-size: 14px;
+        }
+
+        .payment-option p {
+            color: #89948d;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+
+        .pay-btn {
+            width: 100%;
+            padding: 16px;
+            background: #178b50;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
+
+        .pay-btn:hover {
+            background: #116b3d;
+        }
+
+        .pay-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .security-note {
+            text-align: center;
+            color: #89948d;
+            font-size: 12px;
+            margin-top: 18px;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #89948d;
+            font-size: 12px;
+        }
+
+        @media(max-width: 600px) {
+            .payment-card {
+                padding: 22px;
+            }
+
+            .page-title h1 {
+                font-size: 24px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <div class="logo">
+            SmartMart<span>AI</span>
+        </div>
+
+        <a href="products.html">Continue Shopping</a>
+
+    </header>
+
+
+    <!-- PAYMENT PAGE -->
+    <main class="container">
+
+        <div class="page-title">
+            <h1>Complete Your Payment</h1>
+            <p>Review your order and select a payment method.</p>
+        </div>
+
+
+        <div class="payment-card">
+
+            <!-- ORDER SUMMARY -->
+            <h2 class="section-title">Order Summary</h2>
+
+            <div class="order-summary">
+
+                <div id="orderItems">
+                    Loading products...
+                </div>
+
+                <div class="order-item">
+                    <span>Subtotal</span>
+                    <strong id="subtotal">₹0</strong>
+                </div>
+
+                <div class="order-item">
+                    <span>Delivery Fee</span>
+                    <strong id="deliveryFee">₹40</strong>
+                </div>
+
+                <div class="total-row">
+                    <span>Total Amount</span>
+                    <span id="totalAmount">₹0</span>
+                </div>
+
+            </div>
+
+
+            <!-- CUSTOMER DETAILS -->
+            <div class="customer-info">
+
+                <h2 class="section-title">Delivery Details</h2>
+
+                <p>
+                    <strong>Name:</strong>
+                    <span id="customerName">-</span>
+                </p>
+
+                <p>
+                    <strong>Phone:</strong>
+                    <span id="customerPhone">-</span>
+                </p>
+
+                <p>
+                    <strong>Email:</strong>
+                    <span id="customerEmail">-</span>
+                </p>
+
+                <p>
+                    <strong>Address:</strong>
+                    <span id="customerAddress">-</span>
+                </p>
+
+            </div>
+
+
+            <!-- PAYMENT METHODS -->
+            <h2 class="section-title">Select Payment Method</h2>
+
+            <label class="payment-option">
+
+                <input type="radio" name="payment" value="UPI" checked>
+
+                <div>
+                    <strong>📱 UPI Payment</strong>
+                    <p>Demo UPI payment option</p>
+                </div>
+
+            </label>
+
+
+            <label class="payment-option">
+
+                <input type="radio" name="payment" value="Card">
+
+                <div>
+                    <strong>💳 Credit / Debit Card</strong>
+                    <p>Demo card payment option</p>
+                </div>
+
+            </label>
+
+
+            <label class="payment-option">
+
+                <input type="radio" name="payment" value="Cash on Delivery">
+
+                <div>
+                    <strong>💵 Cash on Delivery</strong>
+                    <p>Pay when your order arrives</p>
+                </div>
+
+            </label>
+
+
+            <button class="pay-btn" id="payButton" onclick="completePayment()">
+                Pay Now
+            </button>
+
+            <p class="security-note">
+                🔒 This is a demonstration checkout. No real payment is processed.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <footer class="footer">
+        © 2026 SmartMart AI. All Rights Reserved.
+    </footer>
+
+
+    <script>
+
+        // =====================================
+        // LOAD ORDER INFORMATION
+        // =====================================
+
+        function getStorage(key, fallback) {
+            try {
+                const value = JSON.parse(
+                    localStorage.getItem(key)
+                );
+
+                return value ?? fallback;
+
+            } catch (error) {
+                return fallback;
+            }
+        }
+
+        const cart = getStorage("smartmartOrder", []);
+
+        const customer = getStorage("smartmartCustomer", null);
+
+        const total = Number(
+            sessionStorage.getItem("orderTotal")
+        );
+
+        const subtotal = Number(
+            sessionStorage.getItem("orderSubtotal")
+        );
+
+        const deliveryFee = Number(
+            sessionStorage.getItem("deliveryFee")
+        );
+
+
+        // Validate order before showing payment page
+        if (
+            !Array.isArray(cart) ||
+            cart.length === 0 ||
+            !customer ||
+            !Number.isFinite(total) ||
+            total <= 0 ||
+            !Number.isFinite(subtotal) ||
+            !Number.isFinite(deliveryFee)
+        ) {
+
+            alert("Your order information is missing. Please checkout again.");
+
+            window.location.href = "cart.html";
+
+        }
+
+
+        // =====================================
+        // DISPLAY ORDER
+        // =====================================
+
+        function displayOrder() {
+
+            const orderItems = document.getElementById("orderItems");
+
+            orderItems.innerHTML = cart.map(item => {
+
+                const quantity = Number(item.quantity) || 0;
+
+                const price = Number(item.price) || 0;
+
+                return `
+                    <div class="order-item">
+                        <span>${escapeHTML(item.name)} × ${quantity}</span>
+                        <strong>₹${(price * quantity).toFixed(2)}</strong>
+                    </div>
+                `;
+
+            }).join("");
+
+
+            document.getElementById("subtotal").textContent =
+                "₹" + subtotal.toFixed(2);
+
+            document.getElementById("deliveryFee").textContent =
+                "₹" + deliveryFee.toFixed(2);
+
+            document.getElementById("totalAmount").textContent =
+                "₹" + total.toFixed(2);
+
+
+            document.getElementById("customerName").textContent =
+                customer.name || "-";
+
+            document.getElementById("customerPhone").textContent =
+                customer.phone || "-";
+
+            document.getElementById("customerEmail").textContent =
+                customer.email || "-";
+
+            document.getElementById("customerAddress").textContent =
+                customer.address || "-";
+
+        }
+
+
+        // Prevent unsafe HTML insertion in product names
+        function escapeHTML(value) {
+            return String(value).replace(/[&<>"']/g, character => ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;"
+            })[character]);
+        }
+
+
+        // =====================================
+        // COMPLETE PAYMENT
+        // =====================================
+
+        function completePayment() {
+
+            const button = document.getElementById("payButton");
+
+            const selected = document.querySelector(
+                'input[name="payment"]:checked'
+            );
+
+            if (!selected) {
+                alert("Please select a payment method.");
+                return;
+            }
+
+            if (!Array.isArray(cart) || cart.length === 0 || !customer) {
+                alert("Invalid order details.");
+                return;
+            }
+
+            button.disabled = true;
+
+            button.textContent = "Processing Order...";
+
+            const paymentMethod = selected.value;
+
+            // Generate unique order ID
+            const orderId = "SMAI" + Date.now();
+
+            // Payment status is simulated
+            const paymentStatus =
+                paymentMethod === "Cash on Delivery"
+                    ? "Pending"
+                    : "Demo Payment Successful";
+
+
+            // =====================================
+            // CREATE ORDER OBJECT
+            // =====================================
+
+            const newOrder = {
+
+                orderId: orderId,
+
+                customer: customer,
+
+                products: cart,
+
+                totalAmount: total,
+
+                paymentMethod: paymentMethod,
+
+                paymentStatus: paymentStatus,
+
+                orderDate: new Date().toISOString()
+
+            };
+
+
+            // =====================================
+            // SAVE LATEST ORDER
+            // =====================================
+
+            localStorage.setItem(
+                "smartmartLastOrder",
+                JSON.stringify(newOrder)
+            );
+
+
+            // =====================================
+            // SAVE COMPLETE ORDER HISTORY
+            // =====================================
+
+            let allOrders = getStorage("smartmartOrders", []);
+
+            if (!Array.isArray(allOrders)) {
+                allOrders = [];
+            }
+
+            allOrders.push(newOrder);
+
+            localStorage.setItem(
+                "smartmartOrders",
+                JSON.stringify(allOrders)
+            );
+
+
+            // =====================================
+            // SAVE PAYMENT METHOD
+            // =====================================
+
+            sessionStorage.setItem(
+                "paymentMethod",
+                paymentMethod
+            );
+
+
+            // =====================================
+            // CLEAR SHOPPING CART
+            // =====================================
+
+            localStorage.removeItem("smartmartCart");
+
+
+            // =====================================
+            // REDIRECT TO SUCCESS PAGE
+            // =====================================
+
+            window.location.href = "success.html";
+
+        }
+
+
+        // =====================================
+        // INITIALIZE PAGE
+        // =====================================
+
+        displayOrder();
+
+    </script>
+
+</body>
+</html>

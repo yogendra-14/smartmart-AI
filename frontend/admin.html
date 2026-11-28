@@ -1,0 +1,388 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Admin Dashboard | SmartMart AI</title>
+
+    <link rel="stylesheet" href="admin.css">
+
+    <!-- Chart.js for sales analytics -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+        <aside class="sidebar">
+
+            <div class="logo">
+                SmartMart<span>AI</span>
+            </div>
+
+            <p class="menu-title">MAIN MENU</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="#overview" class="menu-link active">
+                    <span>📊</span> Overview
+                </a>
+
+                <a href="#products" class="menu-link">
+                    <span>🛒</span> Products
+                </a>
+
+                <a href="#inventory" class="menu-link">
+                    <span>📦</span> Inventory
+                </a>
+
+                <a href="#orders" class="menu-link">
+                    <span>📋</span> Orders
+                </a>
+
+                <a href="#analytics" class="menu-link">
+                    <span>📈</span> Analytics
+                </a>
+
+            </nav>
+
+            <p class="menu-title">OTHER</p>
+
+            <nav class="sidebar-menu">
+
+                <a href="index.html" class="menu-link">
+                    <span>🏠</span> Visit Website
+                </a>
+
+                <a href="login.html" class="menu-link">
+                    <span>🚪</span> Logout
+                </a>
+
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="admin-profile">
+                    <div class="admin-avatar">A</div>
+
+                    <div>
+                        <h4>Admin User</h4>
+                        <p>Store Administrator</p>
+                    </div>
+                </div>
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN CONTENT -->
+        <main class="main-content">
+
+            <!-- TOPBAR -->
+            <header class="topbar">
+
+                <div>
+                    <h2>Dashboard Overview</h2>
+                    <p>Welcome back! Here's what's happening today.</p>
+                </div>
+
+                <div class="topbar-right">
+
+                    <div class="search-box">
+                        <span>🔍</span>
+                        <input type="text" placeholder="Search dashboard...">
+                    </div>
+
+                    <button class="notification-btn">
+                        🔔
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="top-admin">
+                        <div class="admin-avatar">A</div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- OVERVIEW -->
+            <section id="overview" class="dashboard-section">
+
+                <div class="section-heading">
+                    <div>
+                        <h2>Dashboard Overview</h2>
+                        <p>Monitor your grocery store performance.</p>
+                    </div>
+
+                    <span class="date-label" id="currentDate">
+                        Today
+                    </span>
+                </div>
+
+
+                <!-- STAT CARDS -->
+                <div class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Products</span>
+                            <div class="stat-icon green">🛒</div>
+                        </div>
+
+                        <h2 id="totalProducts">12</h2>
+                        <p class="stat-note">Products in store</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Orders</span>
+                            <div class="stat-icon blue">📦</div>
+                        </div>
+
+                        <h2 id="totalOrders">0</h2>
+                        <p class="stat-note">Customer orders</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Total Revenue</span>
+                            <div class="stat-icon orange">💰</div>
+                        </div>
+
+                        <h2 id="totalRevenue">₹0</h2>
+                        <p class="stat-note">Recorded sales</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Low Stock</span>
+                            <div class="stat-icon red">⚠️</div>
+                        </div>
+
+                        <h2 id="lowStock">0</h2>
+                        <p class="stat-note">Products need attention</p>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- PRODUCTS -->
+            <section id="products" class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Product Management</h2>
+                        <p>Manage your grocery products.</p>
+                    </div>
+
+                    <button class="primary-btn" onclick="showAddProduct()">
+                        + Add Product
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock</th>
+                                <th>Status</th>
+                                <th>Action</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="productTable">
+
+                            <!-- Products will load using JavaScript -->
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- INVENTORY -->
+            <section id="inventory" class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Inventory Management</h2>
+                        <p>Check stock availability and product status.</p>
+                    </div>
+
+                </div>
+
+                <div class="inventory-card">
+
+                    <div class="inventory-header">
+                        <h3>Stock Overview</h3>
+                        <span>Live local data</span>
+                    </div>
+
+                    <div id="inventoryList" class="inventory-list">
+
+                        <!-- Inventory loads here -->
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- ORDERS -->
+            <section id="orders" class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Recent Orders</h2>
+                        <p>View customer order information.</p>
+                    </div>
+
+                </div>
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Amount</th>
+                                <th>Payment</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="orderTable">
+
+                            <tr>
+                                <td colspan="5" class="empty-message">
+                                    No orders available yet.
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+            </section>
+
+
+            <!-- ANALYTICS -->
+            <section id="analytics" class="dashboard-section">
+
+                <div class="section-heading">
+
+                    <div>
+                        <h2>Sales Analytics</h2>
+                        <p>Understand your store's sales performance.</p>
+                    </div>
+
+                </div>
+
+                <div class="chart-container">
+
+                    <div class="chart-header">
+                        <h3>Revenue Overview</h3>
+                        <span>Monthly sales</span>
+                    </div>
+
+                    <canvas id="salesChart"></canvas>
+
+                </div>
+
+            </section>
+
+
+            <!-- FOOTER -->
+            <footer class="dashboard-footer">
+                <p>© 2026 SmartMart AI. Admin Dashboard.</p>
+            </footer>
+
+        </main>
+
+    </div>
+
+
+    <!-- ADD PRODUCT MODAL -->
+    <div class="modal" id="productModal">
+
+        <div class="modal-content">
+
+            <div class="modal-header">
+
+                <h2>Add New Product</h2>
+
+                <button class="close-btn" onclick="closeProductModal()">
+                    ×
+                </button>
+
+            </div>
+
+            <form id="productForm">
+
+                <label>Product Name</label>
+                <input type="text" id="productName"
+                    placeholder="Enter product name" required>
+
+                <label>Category</label>
+                <select id="productCategory" required>
+                    <option value="">Select Category</option>
+                    <option>Fruits</option>
+                    <option>Vegetables</option>
+                    <option>Dairy</option>
+                    <option>Groceries</option>
+                    <option>Beverages</option>
+                    <option>Snacks</option>
+                </select>
+
+                <label>Price (₹)</label>
+                <input type="number" id="productPrice"
+                    placeholder="Enter price" min="1" required>
+
+                <label>Stock Quantity</label>
+                <input type="number" id="productStock"
+                    placeholder="Enter stock quantity" min="0" required>
+
+                <button type="submit" class="primary-btn full-btn">
+                    Save Product
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <script src="admin.js"></script>
+
+</body>
+</html>

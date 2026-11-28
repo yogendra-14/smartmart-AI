@@ -1,0 +1,451 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AI Recommendations | SmartMart AI</title>
+
+    <link rel="stylesheet" href="recommendations.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+            SmartMart<span>AI</span>
+        </a>
+
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="recommendations.html" class="active">Recommendations</a>
+            <a href="cart.html">My Cart</a>
+            <a href="login.html">Login</a>
+        </nav>
+
+    </header>
+
+
+    <!-- HERO -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tagline">SMART SHOPPING STARTS HERE</span>
+
+            <h1>
+                AI-Powered<br>
+                <span>Recommendations</span> 🤖
+            </h1>
+
+            <p>
+                Discover products selected according to your
+                shopping interests and preferences.
+            </p>
+
+            <a href="#recommendations" class="hero-btn">
+                Explore Recommendations →
+            </a>
+
+        </div>
+
+        <div class="hero-visual">
+            <div class="robot">🤖</div>
+            <div class="visual-text">
+                <h3>Smart Suggestions</h3>
+                <p>Shopping made intelligent.</p>
+            </div>
+        </div>
+
+    </section>
+
+
+    <!-- MAIN CONTENT -->
+    <main class="container">
+
+        <!-- SHOPPING INSIGHTS -->
+        <section class="insights">
+
+            <div class="section-heading">
+                <span class="section-label">YOUR SHOPPING ACTIVITY</span>
+                <h2>Shopping Insights</h2>
+                <p>Understand your shopping preferences.</p>
+            </div>
+
+            <div class="insight-grid">
+
+                <div class="insight-card">
+                    <div class="insight-icon">🛒</div>
+                    <h3 id="cart-count">0</h3>
+                    <p>Products in Cart</p>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-icon">🏷️</div>
+                    <h3 id="preferred-category">None</h3>
+                    <p>Preferred Category</p>
+                </div>
+
+                <div class="insight-card">
+                    <div class="insight-icon">💡</div>
+                    <h3 id="suggestion-count">0</h3>
+                    <p>Suggestions Available</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- RECOMMENDATIONS -->
+        <section class="recommendations" id="recommendations">
+
+            <div class="section-heading">
+                <span class="section-label">PERSONALIZED FOR YOU</span>
+                <h2>Recommended For You</h2>
+                <p id="recommendation-message">
+                    Smart suggestions for your everyday needs.
+                </p>
+            </div>
+
+            <div class="product-grid" id="recommendation-list">
+
+                <!-- Products generated using JavaScript -->
+
+            </div>
+
+        </section>
+
+
+        <!-- SHOPPING TIPS -->
+        <section class="tips">
+
+            <div class="tips-heading">
+                <span>💡</span>
+                <div>
+                    <h2>Smart Shopping Tips</h2>
+                    <p>Make better shopping decisions.</p>
+                </div>
+            </div>
+
+            <div class="tips-grid">
+
+                <div class="tip-card">
+                    <span>🥗</span>
+                    <p>Choose fresh fruits and vegetables for everyday meals.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span>🛍️</span>
+                    <p>Explore products from different grocery categories.</p>
+                </div>
+
+                <div class="tip-card">
+                    <span>💰</span>
+                    <p>Check your cart and total before placing an order.</p>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- BOTTOM BUTTONS -->
+        <div class="bottom-actions">
+
+            <a href="products.html" class="secondary-btn">
+                Browse All Products
+            </a>
+
+            <a href="cart.html" class="primary-btn">
+                View My Cart →
+            </a>
+
+        </div>
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <h2>SmartMart<span>AI</span></h2>
+
+        <p>Smart Shopping. Smarter Living.</p>
+
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="products.html">Products</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="cart.html">Cart</a>
+        </div>
+
+        <p class="copyright">
+            © 2026 SmartMart AI. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        // PRODUCT DATABASE
+        const products = [
+            { name: "Fresh Apples", price: 120, icon: "🍎", category: "Fruits" },
+            { name: "Bananas", price: 60, icon: "🍌", category: "Fruits" },
+            { name: "Tomatoes", price: 40, icon: "🍅", category: "Vegetables" },
+            { name: "Potatoes", price: 35, icon: "🥔", category: "Vegetables" },
+            { name: "Fresh Milk", price: 35, icon: "🥛", category: "Dairy" },
+            { name: "Rice", price: 65, icon: "🍚", category: "Groceries" },
+            { name: "Carrots", price: 45, icon: "🥕", category: "Vegetables" },
+            { name: "Oranges", price: 80, icon: "🍊", category: "Fruits" },
+            { name: "Orange Juice", price: 90, icon: "🧃", category: "Beverages" },
+            { name: "Biscuits", price: 30, icon: "🍪", category: "Snacks" },
+            { name: "Fresh Butter", price: 55, icon: "🧈", category: "Dairy" },
+            { name: "Green Grapes", price: 100, icon: "🍇", category: "Fruits" }
+        ];
+
+
+        // SAFELY READ CART
+        function getCart() {
+
+            try {
+                const savedCart = JSON.parse(
+                    localStorage.getItem("smartmartCart") || "[]"
+                );
+
+                return Array.isArray(savedCart) ? savedCart : [];
+
+            } catch (error) {
+                return [];
+            }
+
+        }
+
+
+        // ANALYZE CUSTOMER PREFERENCES
+        function analyzePreferences(cart) {
+
+            const categoryCount = {};
+
+            cart.forEach(item => {
+
+                const product = products.find(
+                    p => p.name === item.name
+                );
+
+                if (product) {
+
+                    const quantity = Number(item.quantity) || 1;
+
+                    categoryCount[product.category] =
+                        (categoryCount[product.category] || 0) + quantity;
+
+                }
+
+            });
+
+            const sortedCategories = Object.entries(categoryCount)
+                .sort((a, b) => b[1] - a[1]);
+
+            return sortedCategories.length > 0
+                ? sortedCategories[0][0]
+                : null;
+
+        }
+
+
+        // GENERATE RECOMMENDATIONS
+        function generateRecommendations(cart, preferredCategory) {
+
+            const cartNames = cart.map(item => item.name);
+
+            let recommendations = products.filter(product =>
+                !cartNames.includes(product.name)
+            );
+
+            if (preferredCategory) {
+
+                const preferredProducts = recommendations.filter(
+                    product => product.category === preferredCategory
+                );
+
+                if (preferredProducts.length > 0) {
+                    return preferredProducts;
+                }
+
+            }
+
+            return recommendations.slice(0, 8);
+
+        }
+
+
+        // ADD PRODUCT TO CART
+        function addToCart(product, button) {
+
+            let cart = getCart();
+
+            const existingProduct = cart.find(
+                item => item.name === product.name
+            );
+
+            if (existingProduct) {
+
+                existingProduct.quantity =
+                    (Number(existingProduct.quantity) || 0) + 1;
+
+            } else {
+
+                cart.push({
+                    name: product.name,
+                    price: product.price,
+                    quantity: 1
+                });
+
+            }
+
+            localStorage.setItem(
+                "smartmartCart",
+                JSON.stringify(cart)
+            );
+
+            button.textContent = "Added ✓";
+            button.classList.add("added");
+            button.disabled = true;
+
+            // Refresh shopping insights
+            updatePage();
+
+        }
+
+
+        // DISPLAY PRODUCT CARDS
+        function displayProducts(recommendations) {
+
+            const list = document.getElementById(
+                "recommendation-list"
+            );
+
+            list.innerHTML = "";
+
+            if (recommendations.length === 0) {
+
+                list.innerHTML = `
+                    <div class="empty-message">
+                        <span>🛒</span>
+                        <h3>You're all caught up!</h3>
+                        <p>All recommended products are already in your cart.</p>
+                        <a href="products.html" class="primary-btn">
+                            Browse Products
+                        </a>
+                    </div>
+                `;
+
+                return;
+
+            }
+
+            recommendations.forEach(product => {
+
+                const card = document.createElement("div");
+                card.className = "product-card";
+
+                const image = document.createElement("div");
+                image.className = "product-image";
+                image.textContent = product.icon;
+
+                const category = document.createElement("span");
+                category.className = "product-category";
+                category.textContent = product.category;
+
+                const title = document.createElement("h3");
+                title.textContent = product.name;
+
+                const price = document.createElement("p");
+                price.className = "product-price";
+                price.textContent = "₹" + product.price;
+
+                const reason = document.createElement("p");
+                reason.className = "product-reason";
+
+                reason.textContent =
+                    "Suggested based on your shopping interests.";
+
+                const button = document.createElement("button");
+                button.className = "add-btn";
+                button.textContent = "Add to Cart";
+
+                button.addEventListener("click", () => {
+                    addToCart(product, button);
+                });
+
+                card.append(
+                    image,
+                    category,
+                    title,
+                    price,
+                    reason,
+                    button
+                );
+
+                list.appendChild(card);
+
+            });
+
+        }
+
+
+        // UPDATE SHOPPING INSIGHTS AND PRODUCTS
+        function updatePage() {
+
+            const cart = getCart();
+
+            const preferredCategory = analyzePreferences(cart);
+
+            const recommendations = generateRecommendations(
+                cart,
+                preferredCategory
+            );
+
+            const totalItems = cart.reduce(
+                (total, item) => total + (Number(item.quantity) || 0),
+                0
+            );
+
+            document.getElementById("cart-count").textContent =
+                totalItems;
+
+            document.getElementById("preferred-category").textContent =
+                preferredCategory || "None";
+
+            document.getElementById("suggestion-count").textContent =
+                recommendations.length;
+
+            const message = document.getElementById(
+                "recommendation-message"
+            );
+
+            message.textContent = preferredCategory
+                ? "Based on your interest in " + preferredCategory + ", here are some suggestions."
+                : "Explore these popular everyday grocery suggestions.";
+
+            displayProducts(recommendations);
+
+        }
+
+
+        // INITIALIZE PAGE
+        updatePage();
+
+    </script>
+
+</body>
+
+</html>

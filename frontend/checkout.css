@@ -1,0 +1,173 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+body {
+    background: #f4f8f5;
+    color: #222;
+}
+
+.navbar {
+    background: white;
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 10px #ddd;
+}
+
+.navbar h2 {
+    color: #08783d;
+}
+
+.navbar h2 span {
+    color: #e6a323;
+}
+
+.navbar a {
+    color: #08783d;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.checkout-container {
+    max-width: 1100px;
+    margin: 55px auto;
+    padding: 20px;
+}
+
+.checkout-container h1 {
+    color: #08783d;
+    text-align: center;
+    font-size: 34px;
+}
+
+.subtitle {
+    text-align: center;
+    margin: 12px 0 35px;
+    color: #666;
+}
+
+.checkout-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 25px;
+}
+
+.form-card,
+.summary-card {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 5px 20px #00000010;
+}
+
+.form-card h2,
+.summary-card h2 {
+    color: #08783d;
+    margin-bottom: 25px;
+}
+
+label {
+    display: block;
+    margin: 15px 0 8px;
+    font-weight: bold;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #ccc;
+    border-radius: 7px;
+    font-size: 15px;
+    outline: none;
+}
+
+input:focus,
+textarea:focus {
+    border-color: #08783d;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.checkout-btn {
+    width: 100%;
+    padding: 15px;
+    background: #08783d;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    margin-top: 25px;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.checkout-btn:hover {
+    background: #05612f;
+}
+
+.checkout-btn:disabled {
+    background: #999;
+    cursor: not-allowed;
+}
+
+.order-item {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 15px 0;
+    border-bottom: 1px solid #eee;
+}
+
+.order-item strong {
+    color: #08783d;
+}
+
+.total {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #ddd;
+    font-size: 20px;
+    font-weight: bold;
+}
+
+.total strong {
+    color: #08783d;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    background: #075c32;
+    color: white;
+    margin-top: 60px;
+}
+
+@media (max-width: 768px) {
+    .checkout-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .checkout-container h1 {
+        font-size: 27px;
+    }
+
+    .navbar {
+        padding: 18px;
+    }
+
+    .form-card,
+    .summary-card {
+        padding: 20px;
+    }
+}
