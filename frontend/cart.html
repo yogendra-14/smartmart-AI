@@ -1,0 +1,278 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shopping Cart - SmartMart AI</title>
+    <link rel="stylesheet" href="cart.css">
+</head>
+<body>
+
+<header class="navbar">
+    <div class="logo">SmartMart<span>AI</span></div>
+
+    <nav>
+        <a href="index.html">Home</a>
+        <a href="products.html">Products</a>
+        <a href="recommendations.html">Recommendations</a>
+        <a href="cart.html" class="active">Cart</a>
+    </nav>
+
+    <a href="login.html" class="login-btn">Login</a>
+</header>
+
+<section class="cart-section">
+
+    <div class="heading">
+        <span>YOUR SHOPPING</span>
+        <h1>Shopping Cart 🛒</h1>
+        <p>Review your selected groceries before checkout.</p>
+    </div>
+
+    <div class="cart-container">
+
+        <div class="cart-items">
+
+            <div id="cart-list"></div>
+
+            <a href="products.html" class="continue-btn">
+                ← Continue Shopping
+            </a>
+
+        </div>
+
+        <div class="cart-summary">
+
+            <h2>Order Summary</h2>
+
+            <div class="summary-row">
+                <span>Subtotal</span>
+                <span id="subtotal">₹0</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Delivery Fee</span>
+                <span id="delivery">₹0</span>
+            </div>
+
+            <div class="summary-row">
+                <span>Discount</span>
+                <span id="discount">₹0</span>
+            </div>
+
+            <hr>
+
+            <div class="total-row">
+                <span>Total</span>
+                <span id="total">₹0</span>
+            </div>
+
+            <button class="checkout-btn" id="checkout-btn">
+                Proceed to Checkout →
+            </button>
+
+            <p class="secure">🔒 Secure Shopping Experience</p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    <h2>SmartMart<span>AI</span></h2>
+    <p>Smart Shopping. Smarter Living.</p>
+    <p>© 2026 SmartMart AI. All rights reserved.</p>
+</footer>
+
+<script>
+
+// GET CART FROM LOCAL STORAGE
+let cart = JSON.parse(
+    localStorage.getItem("smartmartCart") || "[]"
+);
+
+// SAVE CART
+function saveCart() {
+    localStorage.setItem(
+        "smartmartCart",
+        JSON.stringify(cart)
+    );
+}
+
+// PRODUCT EMOJIS
+function getIcon(name) {
+
+    const icons = {
+        "Fresh Apples": "🍎",
+        "Bananas": "🍌",
+        "Tomatoes": "🍅",
+        "Potatoes": "🥔",
+        "Fresh Milk": "🥛",
+        "Rice": "🍚",
+        "Carrots": "🥕",
+        "Oranges": "🍊",
+        "Fresh Vegetables": "🥦"
+    };
+
+    return icons[name] || "🛒";
+}
+
+// DISPLAY CART PRODUCTS
+function displayCart() {
+
+    const list = document.getElementById("cart-list");
+
+    list.innerHTML = "";
+
+    if (cart.length === 0) {
+
+        const empty = document.createElement("div");
+        empty.className = "empty-cart";
+
+        const message = document.createElement("h2");
+        message.textContent = "Your cart is empty! 🛒";
+
+        const description = document.createElement("p");
+        description.textContent =
+            "Add some products to start shopping.";
+
+        empty.append(message, description);
+        list.appendChild(empty);
+
+    } else {
+
+        cart.forEach((product, index) => {
+
+            const item = document.createElement("div");
+            item.className = "cart-item";
+
+            const image = document.createElement("div");
+            image.className = "cart-product-image";
+            image.textContent = getIcon(product.name);
+
+            const details = document.createElement("div");
+            details.className = "item-details";
+
+            const title = document.createElement("h3");
+            title.textContent = product.name;
+
+            const price = document.createElement("h4");
+            price.className = "price";
+            price.textContent = "₹" + product.price;
+
+            details.append(title, price);
+
+            const quantity = document.createElement("div");
+            quantity.className = "quantity";
+
+            const minus = document.createElement("button");
+            minus.textContent = "−";
+
+            const count = document.createElement("span");
+            count.textContent = product.quantity;
+
+            const plus = document.createElement("button");
+            plus.textContent = "+";
+
+            minus.addEventListener("click", () => {
+                changeQuantity(index, -1);
+            });
+
+            plus.addEventListener("click", () => {
+                changeQuantity(index, 1);
+            });
+
+            quantity.append(minus, count, plus);
+
+            const remove = document.createElement("button");
+            remove.className = "remove-btn";
+            remove.textContent = "Remove";
+
+            remove.addEventListener("click", () => {
+                removeItem(index);
+            });
+
+            item.append(image, details, quantity, remove);
+
+            list.appendChild(item);
+
+        });
+
+    }
+
+    updateTotal();
+}
+
+// CHANGE PRODUCT QUANTITY
+function changeQuantity(index, change) {
+
+    cart[index].quantity += change;
+
+    if (cart[index].quantity <= 0) {
+        cart.splice(index, 1);
+    }
+
+    saveCart();
+    displayCart();
+}
+
+// REMOVE PRODUCT
+function removeItem(index) {
+
+    cart.splice(index, 1);
+
+    saveCart();
+    displayCart();
+
+}
+
+// CALCULATE TOTAL
+function updateTotal() {
+
+    let subtotal = 0;
+
+    cart.forEach(product => {
+        subtotal += product.price * product.quantity;
+    });
+
+    let delivery = subtotal > 0 ? 40 : 0;
+    let discount = 0;
+
+    let total = subtotal + delivery - discount;
+
+    document.getElementById("subtotal").textContent =
+        "₹" + subtotal;
+
+    document.getElementById("delivery").textContent =
+        "₹" + delivery;
+
+    document.getElementById("discount").textContent =
+        "₹" + discount;
+
+    document.getElementById("total").textContent =
+        "₹" + total;
+
+}
+
+// CHECKOUT
+document.getElementById("checkout-btn")
+    .addEventListener("click", () => {
+
+        if (cart.length === 0) {
+            alert("Your cart is empty!");
+            return;
+        }
+
+        window.location.href = "checkout.html";
+
+    });
+
+// INITIALIZE CART
+displayCart();
+
+</script>
+
+</body>
+</html>
