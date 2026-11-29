@@ -1,5 +1,5 @@
 
-name: SmartMart AI - Deploy
+name: Deploy SmartMart AI Website
 
 on:
   push:
@@ -7,28 +7,35 @@ on:
       - main
   workflow_dispatch:
 
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
 jobs:
-  build:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up Python
-        uses: actions/setup-python@v5
+      - name: Configure GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload frontend website
+        uses: actions/upload-pages-artifact@v3
         with:
-          python-version: "3.12"
+          path: frontend
 
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install flask flask-cors python-dotenv psycopg2-binary gunicorn
-
-      - name: Check Python syntax
-        run: |
-          python -m py_compile backend/app.py
-          python -m py_compile backend/database.py
-
-      - name: Workflow completed
-        run: echo "SmartMart AI backend checks passed!"
+      - name: Deploy website
+        id: deployment
+        uses: actions/deploy-pages@v4
