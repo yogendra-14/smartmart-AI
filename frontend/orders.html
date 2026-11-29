@@ -1,0 +1,491 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>My Orders | SmartMart AI</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #f3f9f5;
+            color: #25352c;
+        }
+
+        .navbar {
+            background: white;
+            padding: 20px 7%;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #178b50;
+        }
+
+        .logo span {
+            color: #9acb3c;
+        }
+
+        .navbar a {
+            text-decoration: none;
+            color: #178b50;
+            font-weight: bold;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 45px auto;
+            padding: 20px;
+        }
+
+        h1 {
+            color: #178b50;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            color: #78867e;
+            margin-bottom: 30px;
+        }
+
+        .order-card {
+            background: white;
+            padding: 25px;
+            border-radius: 14px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .order-header {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+            border-bottom: 1px solid #e4ebe5;
+            padding-bottom: 15px;
+            margin-bottom: 15px;
+        }
+
+        .order-header h2 {
+            font-size: 17px;
+            color: #178b50;
+            overflow-wrap: anywhere;
+        }
+
+        .status {
+            background: #fff3d9;
+            color: #9a6900;
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: bold;
+            height: fit-content;
+        }
+
+        .status.cancelled {
+            background: #fde8e8;
+            color: #c0392b;
+        }
+
+        .details {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 15px;
+            margin: 20px 0;
+        }
+
+        .detail {
+            background: #f7faf7;
+            padding: 13px;
+            border-radius: 8px;
+        }
+
+        .detail span {
+            display: block;
+            color: #78867e;
+            font-size: 13px;
+            margin-bottom: 6px;
+        }
+
+        .detail strong {
+            font-size: 14px;
+            overflow-wrap: anywhere;
+        }
+
+        .products {
+            margin-top: 20px;
+        }
+
+        .products h3 {
+            margin-bottom: 12px;
+            font-size: 17px;
+        }
+
+        .product-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 10px 0;
+            border-bottom: 1px solid #e4ebe5;
+            font-size: 14px;
+        }
+
+        .total {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 18px;
+            color: #178b50;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        .cancel-btn {
+            background: #e74c3c;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 7px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 20px;
+        }
+
+        .cancel-btn:hover {
+            background: #c0392b;
+        }
+
+        .cancel-btn:disabled {
+            background: #aaa;
+            cursor: not-allowed;
+        }
+
+        .message {
+            text-align: center;
+            padding: 35px;
+            background: white;
+            border-radius: 12px;
+            color: #78867e;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 25px;
+            color: #89948d;
+            font-size: 13px;
+        }
+
+        @media(max-width: 550px) {
+            .details {
+                grid-template-columns: 1fr;
+            }
+
+            .container {
+                margin: 25px auto;
+            }
+
+            .order-card {
+                padding: 18px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<header class="navbar">
+    <div class="logo">SmartMart<span>AI</span></div>
+    <a href="index.html">Back to Home</a>
+</header>
+
+<main class="container">
+
+    <h1>My Orders</h1>
+
+    <p class="subtitle">
+        View your previous orders and payment details.
+    </p>
+
+    <div id="ordersContainer">
+        <div class="message">Loading your orders...</div>
+    </div>
+
+</main>
+
+<footer class="footer">
+    © 2026 SmartMart AI. All Rights Reserved.
+</footer>
+
+<script>
+
+    // GET CUSTOMER DETAILS
+    function getCustomer() {
+        try {
+            return JSON.parse(
+                localStorage.getItem("smartmartCustomer") || "{}"
+            );
+        } catch (error) {
+            return {};
+        }
+    }
+
+
+    // LOAD CUSTOMER ORDERS
+    async function loadOrders() {
+
+        const container =
+            document.getElementById("ordersContainer");
+
+        const customer = getCustomer();
+
+        if (!customer.phone) {
+            container.textContent =
+                "Customer phone number not found.";
+            container.className = "message";
+            return;
+        }
+
+        try {
+
+            const response = await fetch(
+                "http://127.0.0.1:5000/api/my-orders?phone=" +
+                encodeURIComponent(customer.phone)
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Unable to load orders."
+                );
+            }
+
+            if (!Array.isArray(result.orders) ||
+                result.orders.length === 0) {
+
+                container.textContent = "No orders found.";
+                container.className = "message";
+                return;
+            }
+
+            container.innerHTML = "";
+            container.className = "";
+
+            result.orders.forEach(order => {
+
+                const card = document.createElement("div");
+                card.className = "order-card";
+
+                // ORDER HEADER
+                const header = document.createElement("div");
+                header.className = "order-header";
+
+                const heading = document.createElement("h2");
+                heading.textContent =
+                    "Order ID: " + order.order_id;
+
+                const status = document.createElement("span");
+                status.className = "status";
+                status.textContent = order.status || "Pending";
+
+                if (order.status === "Cancelled") {
+                    status.classList.add("cancelled");
+                }
+
+                header.append(heading, status);
+                card.appendChild(header);
+
+                // ORDER DETAILS
+                const details = document.createElement("div");
+                details.className = "details";
+
+                const fields = [
+                    ["Customer", order.customer_name],
+                    ["Order Date", new Date(
+                        order.created_at
+                    ).toLocaleString("en-IN")],
+                    ["Payment Method", order.payment_method || "Not available"],
+                    ["Payment Status", order.payment_status || "Pending"]
+                ];
+
+                fields.forEach(([label, value]) => {
+
+                    const detail = document.createElement("div");
+                    detail.className = "detail";
+
+                    const span = document.createElement("span");
+                    span.textContent = label;
+
+                    const strong = document.createElement("strong");
+                    strong.textContent = value;
+
+                    detail.append(span, strong);
+                    details.appendChild(detail);
+
+                });
+
+                card.appendChild(details);
+
+                // PRODUCTS
+                const productsSection =
+                    document.createElement("div");
+
+                productsSection.className = "products";
+
+                const productsHeading =
+                    document.createElement("h3");
+
+                productsHeading.textContent = "Ordered Products";
+
+                productsSection.appendChild(productsHeading);
+
+                (order.products || []).forEach(product => {
+
+                    const row = document.createElement("div");
+                    row.className = "product-row";
+
+                    const name = document.createElement("span");
+
+                    name.textContent =
+                        product.product_name +
+                        " × " + product.quantity;
+
+                    const price = document.createElement("strong");
+
+                    price.textContent =
+                        "₹" + (
+                            Number(product.price) *
+                            Number(product.quantity)
+                        ).toFixed(2);
+
+                    row.append(name, price);
+                    productsSection.appendChild(row);
+
+                });
+
+                card.appendChild(productsSection);
+
+                // TOTAL AMOUNT
+                const total = document.createElement("div");
+                total.className = "total";
+
+                const totalLabel = document.createElement("span");
+                totalLabel.textContent = "Total Amount";
+
+                const totalValue = document.createElement("strong");
+                totalValue.textContent =
+                    "₹" + Number(order.total_amount).toFixed(2);
+
+                total.append(totalLabel, totalValue);
+                card.appendChild(total);
+
+                // CANCEL BUTTON FOR PENDING ORDERS
+                if (order.status === "Pending") {
+
+                    const cancelButton =
+                        document.createElement("button");
+
+                    cancelButton.className = "cancel-btn";
+                    cancelButton.textContent = "Cancel Order";
+
+                    cancelButton.addEventListener("click", function() {
+                        cancelOrder(
+                            order.order_id,
+                            customer.phone,
+                            cancelButton
+                        );
+                    });
+
+                    card.appendChild(cancelButton);
+                }
+
+                container.appendChild(card);
+
+            });
+
+        } catch (error) {
+
+            container.textContent = "Error: " + error.message;
+            container.className = "message";
+
+        }
+
+    }
+
+
+    // CANCEL ORDER
+    async function cancelOrder(orderId, phone, button) {
+
+        const confirmed = confirm(
+            "Are you sure you want to cancel this order?"
+        );
+
+        if (!confirmed) {
+            return;
+        }
+
+        button.disabled = true;
+        button.textContent = "Cancelling...";
+
+        try {
+
+            const response = await fetch(
+                "http://127.0.0.1:5000/api/cancel-order",
+                {
+                    method: "POST",
+
+                    headers: {
+                        "Content-Type": "application/json"
+                    },
+
+                    body: JSON.stringify({
+                        order_id: orderId,
+                        phone: phone
+                    })
+                }
+            );
+
+            const result = await response.json();
+
+            if (!response.ok) {
+                throw new Error(
+                    result.message || "Unable to cancel order."
+                );
+            }
+
+            alert("Order cancelled successfully!");
+
+            // REFRESH ORDER HISTORY
+            await loadOrders();
+
+        } catch (error) {
+
+            alert(error.message);
+
+            button.disabled = false;
+            button.textContent = "Cancel Order";
+
+        }
+
+    }
+
+
+    // LOAD ORDERS WHEN PAGE OPENS
+    loadOrders();
+
+</script>
+
+</body>
+</html>

@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Register | SmartMart AI</title>
+
     <link rel="stylesheet" href="reg.css">
+    <script src="reg.js" defer></script>
 </head>
 
 <body class="auth-page">
@@ -12,16 +15,20 @@
     <div class="auth-container">
 
         <div class="auth-brand">
-            <a href="index.html" class="logo">SmartMart<span>AI</span></a>
+            <a href="index.html" class="logo">
+                SmartMart<span>AI</span>
+            </a>
             <p>Smart Shopping. Smarter Living.</p>
         </div>
 
         <div class="auth-card">
 
             <h2>Create Account</h2>
-            <p class="auth-subtitle">Join SmartMart AI and shop smarter.</p>
+            <p class="auth-subtitle">
+                Join SmartMart AI and shop smarter.
+            </p>
 
-            <form action="#" method="post">
+            <form id="registration-form">
 
                 <div class="form-group">
                     <label for="name">Full Name</label>
@@ -30,6 +37,7 @@
                         id="name"
                         name="name"
                         placeholder="Enter your full name"
+                        autocomplete="name"
                         required
                     >
                 </div>
@@ -41,6 +49,7 @@
                         id="email"
                         name="email"
                         placeholder="Enter your email address"
+                        autocomplete="email"
                         required
                     >
                 </div>
@@ -52,6 +61,7 @@
                         id="phone"
                         name="phone"
                         placeholder="Enter your phone number"
+                        autocomplete="tel"
                         required
                     >
                 </div>
@@ -64,6 +74,7 @@
                         name="password"
                         placeholder="Create a password"
                         minlength="8"
+                        autocomplete="new-password"
                         required
                     >
                 </div>
@@ -75,13 +86,15 @@
                         id="confirm-password"
                         name="confirm-password"
                         placeholder="Confirm your password"
+                        minlength="8"
+                        autocomplete="new-password"
                         required
                     >
                 </div>
 
                 <div class="auth-options">
                     <label class="terms">
-                        <input type="checkbox" required>
+                        <input type="checkbox" id="terms" required>
                         I agree to the Terms & Conditions
                     </label>
                 </div>

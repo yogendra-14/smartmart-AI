@@ -25,7 +25,14 @@
             <a href="products.html">Products</a>
             <a href="recommendations.html" class="active">Recommendations</a>
             <a href="cart.html">My Cart</a>
-            <a href="login.html">Login</a>
+
+            <a href="login.html" id="login-link">Login</a>
+            <a href="register.html" id="register-link">Sign Up</a>
+
+            <span id="welcome-user" style="display:none;"></span>
+            <button id="logout-btn" style="display:none;" type="button">
+                Logout
+            </button>
         </nav>
 
     </header>
@@ -114,9 +121,7 @@
             </div>
 
             <div class="product-grid" id="recommendation-list">
-
                 <!-- Products generated using JavaScript -->
-
             </div>
 
         </section>
@@ -195,6 +200,49 @@
     <!-- JAVASCRIPT -->
     <script>
 
+        // LOGIN SESSION DISPLAY
+        function updateLoginStatus() {
+
+            const savedUser = sessionStorage.getItem("smartmart_user");
+
+            const loginLink = document.getElementById("login-link");
+            const registerLink = document.getElementById("register-link");
+            const welcomeUser = document.getElementById("welcome-user");
+            const logoutBtn = document.getElementById("logout-btn");
+
+            if (savedUser) {
+
+                try {
+
+                    const user = JSON.parse(savedUser);
+
+                    loginLink.style.display = "none";
+                    registerLink.style.display = "none";
+
+                    welcomeUser.textContent = "Welcome, " + user.name;
+                    welcomeUser.style.display = "inline";
+
+                    logoutBtn.style.display = "inline-block";
+
+                } catch (error) {
+
+                    sessionStorage.removeItem("smartmart_user");
+
+                }
+
+            }
+
+            logoutBtn.addEventListener("click", function () {
+
+                sessionStorage.removeItem("smartmart_user");
+
+                window.location.href = "index.html";
+
+            });
+
+        }
+
+
         // PRODUCT DATABASE
         const products = [
             { name: "Fresh Apples", price: 120, icon: "🍎", category: "Fruits" },
@@ -216,6 +264,7 @@
         function getCart() {
 
             try {
+
                 const savedCart = JSON.parse(
                     localStorage.getItem("smartmartCart") || "[]"
                 );
@@ -223,7 +272,9 @@
                 return Array.isArray(savedCart) ? savedCart : [];
 
             } catch (error) {
+
                 return [];
+
             }
 
         }
@@ -320,7 +371,6 @@
             button.classList.add("added");
             button.disabled = true;
 
-            // Refresh shopping insights
             updatePage();
 
         }
@@ -442,6 +492,7 @@
 
 
         // INITIALIZE PAGE
+        updateLoginStatus();
         updatePage();
 
     </script>

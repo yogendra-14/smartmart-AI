@@ -26,9 +26,28 @@
             <a href="#about">About</a>
         </nav>
 
-        <div class="nav-buttons">
-            <a href="login.html" class="login-btn">Login</a>
-            <a href="reg.html" class="register-btn">Sign Up</a>
+        <div class="nav-buttons" id="nav-buttons">
+
+            <!-- Visible before login -->
+            <a href="login.html" class="login-btn" id="login-link">
+                Login
+            </a>
+
+            <a href="reg.html" class="register-btn" id="signup-link">
+                Sign Up
+            </a>
+
+            <!-- Visible after login -->
+            <span id="welcome-user"
+                  style="display: none; font-weight: bold; color: #087c45;">
+            </span>
+
+            <button id="logout-btn"
+                    class="login-btn"
+                    style="display: none; cursor: pointer;">
+                Logout
+            </button>
+
         </div>
 
     </header>
@@ -252,7 +271,6 @@
 
         <div class="feature-grid">
 
-            <!-- AI RECOMMENDATIONS -->
             <a href="recommendations.html"
                class="feature-card feature-link">
 
@@ -271,8 +289,6 @@
 
             </a>
 
-
-            <!-- DEMAND PREDICTION -->
             <div class="feature-card">
 
                 <div class="feature-icon">📈</div>
@@ -290,8 +306,6 @@
 
             </div>
 
-
-            <!-- SMART INVENTORY -->
             <div class="feature-card">
 
                 <div class="feature-icon">📦</div>
@@ -309,8 +323,6 @@
 
             </div>
 
-
-            <!-- SMART SHOPPING -->
             <div class="feature-card">
 
                 <div class="feature-icon">🛒</div>
@@ -363,7 +375,7 @@
                 reduce unnecessary wastage.
             </p>
 
-            <a href="reg.html" class="primary-btn">
+            <a href="reg.html" class="primary-btn" id="get-started-btn">
                 Get Started →
             </a>
 
@@ -406,7 +418,7 @@
             <a href="recommendations.html">Recommendations</a>
             <a href="#features">AI Features</a>
             <a href="#about">About</a>
-            <a href="login.html">Login</a>
+            <a href="login.html" id="footer-login">Login</a>
 
         </div>
 
@@ -415,6 +427,68 @@
         </p>
 
     </footer>
+
+
+    <!-- LOGIN SESSION HANDLING -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const loginLink = document.getElementById("login-link");
+            const signupLink = document.getElementById("signup-link");
+            const welcomeUser = document.getElementById("welcome-user");
+            const logoutButton = document.getElementById("logout-btn");
+            const getStartedButton = document.getElementById("get-started-btn");
+            const footerLogin = document.getElementById("footer-login");
+
+            const userData = sessionStorage.getItem("smartmart_user");
+
+            if (userData) {
+
+                try {
+
+                    const user = JSON.parse(userData);
+
+                    if (user && user.name) {
+
+                        loginLink.style.display = "none";
+                        signupLink.style.display = "none";
+
+                        welcomeUser.textContent = "Welcome, " + user.name;
+                        welcomeUser.style.display = "inline-block";
+
+                        logoutButton.style.display = "inline-block";
+
+                        getStartedButton.style.display = "none";
+                        footerLogin.style.display = "none";
+
+                    }
+
+                } catch (error) {
+
+                    console.error("Invalid user information:", error);
+
+                    sessionStorage.removeItem("smartmart_user");
+
+                }
+
+            }
+
+            // LOGOUT FUNCTION
+
+            logoutButton.addEventListener("click", function () {
+
+                sessionStorage.removeItem("smartmart_user");
+
+                alert("You have logged out successfully!");
+
+                window.location.href = "index.html";
+
+            });
+
+        });
+
+    </script>
 
 </body>
 </html>

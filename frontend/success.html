@@ -24,8 +24,13 @@
 
         .navbar {
             background: white;
-            padding: 20px 7%;
+            padding: 18px 7%;
             box-shadow: 0 2px 12px rgba(0,0,0,0.06);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
         }
 
         .logo {
@@ -36,6 +41,36 @@
 
         .logo span {
             color: #9acb3c;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .nav-actions a,
+        .logout-btn {
+            text-decoration: none;
+            color: #178b50;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        .logout-btn {
+            border: none;
+            background: #178b50;
+            color: white;
+            padding: 9px 15px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+
+        #welcome-user {
+            color: #25352c;
+            font-size: 14px;
+            font-weight: bold;
         }
 
         .success-container {
@@ -174,6 +209,10 @@
             h1 {
                 font-size: 25px;
             }
+
+            .navbar {
+                padding: 15px 5%;
+            }
         }
     </style>
 </head>
@@ -181,7 +220,28 @@
 <body>
 
     <header class="navbar">
-        <div class="logo">SmartMart<span>AI</span></div>
+
+        <div class="logo">
+            SmartMart<span>AI</span>
+        </div>
+
+        <nav class="nav-actions">
+
+            <a href="login.html" id="login-link">Login</a>
+
+            <a href="register.html" id="register-link">Sign Up</a>
+
+            <span id="welcome-user" style="display:none;"></span>
+
+            <button
+                id="logout-btn"
+                class="logout-btn"
+                style="display:none;">
+                Logout
+            </button>
+
+        </nav>
+
     </header>
 
     <main class="success-container">
@@ -262,10 +322,72 @@
         © 2026 SmartMart AI. All Rights Reserved.
     </footer>
 
-
     <script>
 
+        // LOGIN STATUS
+
+        function updateLoginStatus() {
+
+            let user = null;
+
+            try {
+                user = JSON.parse(
+                    sessionStorage.getItem("smartmart_user")
+                );
+            } catch (error) {
+                user = null;
+            }
+
+            const loginLink =
+                document.getElementById("login-link");
+
+            const registerLink =
+                document.getElementById("register-link");
+
+            const welcomeUser =
+                document.getElementById("welcome-user");
+
+            const logoutBtn =
+                document.getElementById("logout-btn");
+
+            if (user && user.name) {
+
+                loginLink.style.display = "none";
+                registerLink.style.display = "none";
+
+                welcomeUser.style.display = "inline";
+                welcomeUser.textContent =
+                    "Welcome, " + user.name;
+
+                logoutBtn.style.display = "inline-block";
+
+            } else {
+
+                loginLink.style.display = "inline";
+                registerLink.style.display = "inline";
+
+                welcomeUser.style.display = "none";
+                logoutBtn.style.display = "none";
+
+            }
+        }
+
+        // LOGOUT
+
+        document.getElementById("logout-btn")
+            .addEventListener("click", function () {
+
+                sessionStorage.removeItem("smartmart_user");
+
+                window.location.href = "index.html";
+
+            });
+
+        updateLoginStatus();
+
+
         // LOAD LATEST ORDER
+
         let order;
 
         try {
@@ -277,13 +399,16 @@
         }
 
         // CHECK ORDER
+
         if (!order || !order.orderId) {
 
             document.querySelector(".success-card").innerHTML = `
                 <h1>Order Information Not Found</h1>
+
                 <p class="message">
                     Please complete checkout before viewing confirmation.
                 </p>
+
                 <a href="products.html" class="btn primary">
                     Go Shopping
                 </a>
@@ -306,10 +431,12 @@
                 order.paymentStatus || "Pending";
 
             document.getElementById("orderDate").textContent =
-                new Date(order.orderDate).toLocaleString("en-IN");
+                order.orderDate
+                    ? new Date(order.orderDate).toLocaleString("en-IN")
+                    : "-";
 
             document.getElementById("totalAmount").textContent =
-                "₹" + Number(order.totalAmount).toFixed(2);
+                "₹" + Number(order.totalAmount || 0).toFixed(2);
 
 
             // DISPLAY PRODUCTS

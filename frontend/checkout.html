@@ -12,7 +12,19 @@
 
 <header class="navbar">
     <h2>SmartMart<span>AI</span></h2>
-    <a href="cart.html">← Back to Cart</a>
+
+    <div class="nav-actions">
+        <a href="cart.html">← Back to Cart</a>
+
+        <a href="login.html" id="login-link">Login</a>
+        <a href="register.html" id="register-link">Sign Up</a>
+
+        <span id="welcome-user" style="display:none;"></span>
+
+        <button id="logout-btn" type="button" style="display:none;">
+            Logout
+        </button>
+    </div>
 </header>
 
 <main class="checkout-container">
@@ -103,10 +115,76 @@
 
 <script>
 
+// LOGIN SESSION DISPLAY
+function updateLoginStatus() {
+
+    const savedUser = sessionStorage.getItem("smartmart_user");
+
+    const loginLink = document.getElementById("login-link");
+    const registerLink = document.getElementById("register-link");
+    const welcomeUser = document.getElementById("welcome-user");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    if (savedUser) {
+
+        try {
+
+            const user = JSON.parse(savedUser);
+
+            loginLink.style.display = "none";
+            registerLink.style.display = "none";
+
+            welcomeUser.textContent = "Welcome, " + user.name;
+            welcomeUser.style.display = "inline";
+
+            logoutBtn.style.display = "inline-block";
+
+            // AUTO-FILL REGISTERED USER DETAILS
+            document.getElementById("customer").value =
+                user.name || "";
+
+            document.getElementById("email").value =
+                user.email || "";
+
+            document.getElementById("phone").value =
+                user.phone || "";
+
+        } catch (error) {
+
+            sessionStorage.removeItem("smartmart_user");
+
+        }
+
+    }
+
+    logoutBtn.addEventListener("click", function() {
+
+        sessionStorage.removeItem("smartmart_user");
+
+        window.location.href = "index.html";
+
+    });
+
+}
+
+
 // GET CART DATA
-const cart = JSON.parse(
-    localStorage.getItem("smartmartCart") || "[]"
-);
+let cart = [];
+
+try {
+
+    const savedCart = JSON.parse(
+        localStorage.getItem("smartmartCart") || "[]"
+    );
+
+    cart = Array.isArray(savedCart) ? savedCart : [];
+
+} catch (error) {
+
+    cart = [];
+
+}
+
 
 // HTML ELEMENTS
 const orderItems = document.getElementById("order-items");
@@ -116,6 +194,7 @@ let subtotal = 0;
 let delivery = 0;
 let discount = 0;
 let total = 0;
+
 
 // DISPLAY ORDER SUMMARY
 function displayOrder() {
@@ -173,6 +252,7 @@ function displayOrder() {
 
 }
 
+
 // UPDATE TOTAL AMOUNT
 function updateSummary() {
 
@@ -192,8 +272,11 @@ function updateSummary() {
 
 }
 
-// LOAD SUMMARY
+
+// INITIALIZE PAGE
+updateLoginStatus();
 displayOrder();
+
 
 // SUBMIT CHECKOUT FORM
 document.getElementById("checkout-form")

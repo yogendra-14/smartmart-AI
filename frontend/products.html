@@ -5,8 +5,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>Products | SmartMart AI</title>
+
     <link rel="stylesheet" href="products.css">
+    <script src="products.js" defer></script>
 </head>
 
 <body>
@@ -19,29 +22,59 @@
         <nav>
             <a href="index.html">Home</a>
             <a href="products.html" class="active">Products</a>
-            <a href="login.html">Login</a>
-            <a href="reg.html">Register</a>
+            <a href="login.html" id="login-link">Login</a>
+            <a href="reg.html" id="register-link">Register</a>
         </nav>
 
+        <!-- USER SESSION -->
+        <div class="user-session"
+             style="display:flex; align-items:center; gap:12px;">
+
+            <span id="welcome-user"
+                  style="display:none; font-weight:bold; color:#087c45;">
+            </span>
+
+            <button id="logout-btn"
+                    class="cart"
+                    style="display:none; cursor:pointer;">
+                Logout
+            </button>
+
+        </div>
+
+        <!-- SHOPPING CART -->
         <button class="cart" id="open-cart">
             🛒 Cart (<span id="cart-count">0</span>)
         </button>
 
     </header>
 
+
     <!-- HERO -->
     <section class="hero">
+
         <h1>Explore Our Products</h1>
-        <p>Fresh groceries and everyday essentials at your fingertips.</p>
+
+        <p>
+            Fresh groceries and everyday essentials at your fingertips.
+        </p>
+
     </section>
+
 
     <!-- SHOP SECTION -->
     <section class="shop">
 
         <div class="shop-heading">
+
             <h2>Our Products</h2>
-            <p>Discover fresh products at the best prices.</p>
+
+            <p>
+                Discover fresh products at the best prices.
+            </p>
+
         </div>
+
 
         <!-- SEARCH -->
         <input
@@ -50,25 +83,54 @@
             placeholder="🔍 Search your favourite groceries..."
         >
 
+
         <!-- CATEGORY FILTERS -->
         <div class="category-filters">
 
-            <button class="filter-btn active" data-category="All">All</button>
-            <button class="filter-btn" data-category="Fruits">🍎 Fruits</button>
-            <button class="filter-btn" data-category="Vegetables">🥦 Vegetables</button>
-            <button class="filter-btn" data-category="Dairy">🥛 Dairy</button>
-            <button class="filter-btn" data-category="Groceries">🌾 Groceries</button>
-            <button class="filter-btn" data-category="Beverages">🥤 Beverages</button>
-            <button class="filter-btn" data-category="Snacks">🍪 Snacks</button>
+            <button class="filter-btn active" data-category="All">
+                All
+            </button>
+
+            <button class="filter-btn" data-category="Fruits">
+                🍎 Fruits
+            </button>
+
+            <button class="filter-btn" data-category="Vegetables">
+                🥦 Vegetables
+            </button>
+
+            <button class="filter-btn" data-category="Dairy">
+                🥛 Dairy
+            </button>
+
+            <button class="filter-btn" data-category="Groceries">
+                🌾 Groceries
+            </button>
+
+            <button class="filter-btn" data-category="Beverages">
+                🥤 Beverages
+            </button>
+
+            <button class="filter-btn" data-category="Snacks">
+                🍪 Snacks
+            </button>
 
         </div>
 
-        <!-- PRODUCT GRID -->
-        <div class="product-grid" id="product-grid"></div>
 
-        <p id="no-results" hidden>No products found. Try another search.</p>
+        <!-- PRODUCT GRID -->
+        <div class="product-grid" id="product-grid">
+
+            <p>Loading products...</p>
+
+        </div>
+
+        <p id="no-results" hidden>
+            No products found. Try another search.
+        </p>
 
     </section>
+
 
     <!-- CART POPUP -->
     <div class="cart-overlay" id="cart-overlay">
@@ -76,14 +138,21 @@
         <div class="cart-box">
 
             <div class="cart-header">
+
                 <h2>🛒 My Shopping Cart</h2>
+
                 <button id="close-cart">✕</button>
+
             </div>
 
-            <div id="cart-items">Your cart is empty.</div>
+            <div id="cart-items">
+                Your cart is empty.
+            </div>
 
             <div class="cart-total">
+
                 Total: ₹<span id="cart-total">0</span>
+
             </div>
 
             <button class="checkout-btn" id="checkout-btn">
@@ -94,363 +163,74 @@
 
     </div>
 
+
     <!-- FOOTER -->
     <footer class="products-page-footer">
-        <p>© 2026 SmartMart AI | Smart Shopping. Smarter Living.</p>
+
+        <p>
+            © 2026 SmartMart AI | Smart Shopping. Smarter Living.
+        </p>
+
     </footer>
 
+
+    <!-- USER LOGIN SESSION SCRIPT -->
     <script>
 
-        // PRODUCT DATABASE
-        const products = [
+        document.addEventListener("DOMContentLoaded", function () {
 
-            {
-                id: 1,
-                name: "Fresh Apples",
-                price: 120,
-                category: "Fruits",
-                emoji: "🍎",
-                image: "https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=500"
-            },
+            const loginLink = document.getElementById("login-link");
+            const registerLink = document.getElementById("register-link");
 
-            {
-                id: 2,
-                name: "Bananas",
-                price: 60,
-                category: "Fruits",
-                emoji: "🍌",
-                image: "https://images.unsplash.com/photo-1571771894821-ce9b6c11b08e?w=500"
-            },
+            const welcomeUser = document.getElementById("welcome-user");
+            const logoutButton = document.getElementById("logout-btn");
 
-            {
-                id: 3,
-                name: "Tomatoes",
-                price: 40,
-                category: "Vegetables",
-                emoji: "🍅",
-                image: "https://images.unsplash.com/photo-1546094096-0df4bcaaa337?w=500"
-            },
+            const userData = sessionStorage.getItem("smartmart_user");
 
-            {
-                id: 4,
-                name: "Potatoes",
-                price: 35,
-                category: "Vegetables",
-                emoji: "🥔",
-                image: "https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=500"
-            },
+            if (userData) {
 
-            {
-                id: 5,
-                name: "Fresh Milk",
-                price: 35,
-                category: "Dairy",
-                emoji: "🥛",
-                image: "https://images.unsplash.com/photo-1563636619-e9143da7973b?w=500"
-            },
+                try {
 
-            {
-                id: 6,
-                name: "Rice",
-                price: 65,
-                category: "Groceries",
-                emoji: "🍚",
-                image: "https://images.unsplash.com/photo-1586201375761-83865001e31c?w=500"
-            },
+                    const user = JSON.parse(userData);
 
-            {
-                id: 7,
-                name: "Carrots",
-                price: 45,
-                category: "Vegetables",
-                emoji: "🥕",
-                image: "https://images.unsplash.com/photo-1445282768818-728615cc910a?w=500"
-            },
+                    if (user && user.name) {
 
-            {
-                id: 8,
-                name: "Oranges",
-                price: 80,
-                category: "Fruits",
-                emoji: "🍊",
-                image: "https://images.unsplash.com/photo-1547514701-42782101795e?w=500"
-            },
+                        loginLink.style.display = "none";
+                        registerLink.style.display = "none";
 
-            {
-                id: 9,
-                name: "Orange Juice",
-                price: 90,
-                category: "Beverages",
-                emoji: "🥤",
-                image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?w=500"
-            },
+                        welcomeUser.textContent =
+                            "Welcome, " + user.name;
 
-            {
-                id: 10,
-                name: "Biscuits",
-                price: 30,
-                category: "Snacks",
-                emoji: "🍪",
-                image: "https://images.unsplash.com/photo-1558961363-fa8fdf82db35?w=500"
-            },
+                        welcomeUser.style.display = "inline-block";
 
-            {
-                id: 11,
-                name: "Fresh Butter",
-                price: 55,
-                category: "Dairy",
-                emoji: "🧈",
-                image: "https://images.unsplash.com/photo-1589985270826-4b7bb135bc9d?w=500"
-            },
+                        logoutButton.style.display = "inline-block";
 
-            {
-                id: 12,
-                name: "Green Grapes",
-                price: 100,
-                category: "Fruits",
-                emoji: "🍇",
-                image: "https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=500"
-            }
+                    }
 
-        ];
+                } catch (error) {
 
-        // LOAD EXISTING CART
-        let cart = JSON.parse(localStorage.getItem("smartmartCart")) || [];
+                    console.error("Invalid user information:", error);
 
-        let selectedCategory = "All";
+                    sessionStorage.removeItem("smartmart_user");
 
-        // SAVE CART
-        function saveCart() {
-            localStorage.setItem("smartmartCart", JSON.stringify(cart));
-        }
-
-        // DISPLAY PRODUCTS
-        function displayProducts() {
-
-            const grid = document.getElementById("product-grid");
-            const searchValue = document.getElementById("search").value.toLowerCase();
-
-            const filteredProducts = products.filter(product => {
-
-                const matchesSearch =
-                    product.name.toLowerCase().includes(searchValue);
-
-                const matchesCategory =
-                    selectedCategory === "All" ||
-                    product.category === selectedCategory;
-
-                return matchesSearch && matchesCategory;
-
-            });
-
-            grid.innerHTML = "";
-
-            document.getElementById("no-results").hidden =
-                filteredProducts.length !== 0;
-
-            filteredProducts.forEach(product => {
-
-                const card = document.createElement("div");
-                card.className = "product-card";
-
-                const image = document.createElement("img");
-                image.className = "product-image";
-                image.src = product.image;
-                image.alt = product.name;
-                image.loading = "lazy";
-                image.onerror = function () {
-                    this.style.display = "none";
-                    this.parentElement.querySelector(".product-fallback").style.display = "flex";
-                };
-
-                const fallback = document.createElement("div");
-                fallback.className = "product-fallback";
-                fallback.textContent = product.emoji;
-                fallback.style.display = "none";
-
-                const category = document.createElement("span");
-                category.className = "product-category";
-                category.textContent = product.category;
-
-                const name = document.createElement("h3");
-                name.textContent = product.name;
-
-                const price = document.createElement("p");
-                price.className = "product-price";
-                price.textContent = "₹" + product.price;
-
-                const button = document.createElement("button");
-                button.className = "add-btn";
-                button.textContent = "Add to Cart +";
-
-                button.addEventListener("click", () => {
-                    addToCart(product.id);
-                });
-
-                card.append(
-                    image,
-                    fallback,
-                    category,
-                    name,
-                    price,
-                    button
-                );
-
-                grid.appendChild(card);
-
-            });
-
-        }
-
-        // ADD TO CART
-        function addToCart(productId) {
-
-            const product = products.find(p => p.id === productId);
-
-            const existing = cart.find(item => item.name === product.name);
-
-            if (existing) {
-                existing.quantity++;
-            } else {
-                cart.push({
-                    name: product.name,
-                    price: product.price,
-                    quantity: 1
-                });
-            }
-
-            saveCart();
-            updateCart();
-
-        }
-
-        // UPDATE CART
-        function updateCart() {
-
-            const count = cart.reduce(
-                (sum, item) => sum + item.quantity,
-                0
-            );
-
-            document.getElementById("cart-count").textContent = count;
-
-            const cartItems = document.getElementById("cart-items");
-
-            if (cart.length === 0) {
-
-                cartItems.textContent = "Your cart is empty.";
-
-            } else {
-
-                cartItems.innerHTML = cart.map((item, index) => `
-
-                    <div class="cart-item">
-
-                        <div>
-                            <strong>${item.name}</strong>
-                            <p>₹${item.price} × ${item.quantity}</p>
-                        </div>
-
-                        <div class="quantity-controls">
-
-                            <button onclick="changeQuantity(${index}, -1)">−</button>
-
-                            <span>${item.quantity}</span>
-
-                            <button onclick="changeQuantity(${index}, 1)">+</button>
-
-                        </div>
-
-                    </div>
-
-                `).join("");
+                }
 
             }
 
-            const total = cart.reduce(
-                (sum, item) => sum + item.price * item.quantity,
-                0
-            );
 
-            document.getElementById("cart-total").textContent = total;
+            // LOGOUT FUNCTION
 
-        }
+            logoutButton.addEventListener("click", function () {
 
-        // CHANGE QUANTITY
-        function changeQuantity(index, amount) {
+                sessionStorage.removeItem("smartmart_user");
 
-            cart[index].quantity += amount;
+                alert("You have logged out successfully!");
 
-            if (cart[index].quantity <= 0) {
-                cart.splice(index, 1);
-            }
-
-            saveCart();
-            updateCart();
-
-        }
-
-        // CATEGORY FILTER
-        document.querySelectorAll(".filter-btn").forEach(button => {
-
-            button.addEventListener("click", () => {
-
-                document.querySelector(".filter-btn.active")
-                    ?.classList.remove("active");
-
-                button.classList.add("active");
-
-                selectedCategory = button.dataset.category;
-
-                displayProducts();
+                window.location.href = "index.html";
 
             });
 
         });
-
-        // SEARCH
-        document.getElementById("search")
-            .addEventListener("input", displayProducts);
-
-        // OPEN CART
-        document.getElementById("open-cart")
-            .addEventListener("click", () => {
-                document.getElementById("cart-overlay").classList.add("active");
-            });
-
-        // CLOSE CART
-        document.getElementById("close-cart")
-            .addEventListener("click", () => {
-                document.getElementById("cart-overlay").classList.remove("active");
-            });
-
-        // CLOSE WHEN CLICKING OUTSIDE
-        document.getElementById("cart-overlay")
-            .addEventListener("click", event => {
-
-                if (event.target.id === "cart-overlay") {
-                    event.currentTarget.classList.remove("active");
-                }
-
-            });
-
-        // CHECKOUT
-        document.getElementById("checkout-btn")
-            .addEventListener("click", () => {
-
-                if (cart.length === 0) {
-                    alert("Your cart is empty!");
-                    return;
-                }
-
-                saveCart();
-                window.location.href = "checkout.html";
-
-            });
-
-        // INITIALIZE
-        displayProducts();
-        updateCart();
 
     </script>
 

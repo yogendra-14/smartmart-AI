@@ -1,0 +1,18 @@
+.env
+__pycache__/
+*.pyc
+# Local configuration
+**/.env
+**/.env.*
+
+# Python temporary files
+__pycache__/
+*.pyc
+
+# Old backup and local test scripts
+backend/app_backup.py
+backend/test_db.py
+backend/test_supabase.py
+
+# VS Code local settings
+.vscode/
