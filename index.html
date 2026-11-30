@@ -1,0 +1,494 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>SmartMart AI - Smart Grocery Shopping</title>
+
+    <link rel="stylesheet" href="frontend/style.css">
+</head>
+
+<body>
+
+    <!-- NAVIGATION BAR -->
+    <header class="navbar">
+
+        <div class="logo">SmartMart<span>AI</span></div>
+
+        <nav>
+            <a href="index.html" class="active">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="#features">AI Features</a>
+            <a href="#about">About</a>
+        </nav>
+
+        <div class="nav-buttons" id="nav-buttons">
+
+            <!-- Visible before login -->
+            <a href="login.html" class="login-btn" id="login-link">
+                Login
+            </a>
+
+            <a href="reg.html" class="register-btn" id="signup-link">
+                Sign Up
+            </a>
+
+            <!-- Visible after login -->
+            <span id="welcome-user"
+                  style="display: none; font-weight: bold; color: #087c45;">
+            </span>
+
+            <button id="logout-btn"
+                    class="login-btn"
+                    style="display: none; cursor: pointer;">
+                Logout
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <span class="tagline">SMART SHOPPING STARTS HERE</span>
+
+            <h1>
+                Fresh groceries.<br>
+                <span>Smarter choices.</span>
+            </h1>
+
+            <p>
+                Shop your daily essentials with intelligent recommendations,
+                personalized offers and a smarter grocery experience.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="products.html" class="primary-btn">
+                    Shop Now →
+                </a>
+
+                <a href="#features" class="secondary-btn">
+                    Explore AI Features
+                </a>
+
+            </div>
+
+            <div class="hero-stats">
+
+                <div>
+                    <h3>Fresh</h3>
+                    <p>Everyday essentials</p>
+                </div>
+
+                <div>
+                    <h3>Smart</h3>
+                    <p>AI-powered shopping</p>
+                </div>
+
+                <div>
+                    <h3>Easy</h3>
+                    <p>Simple shopping experience</p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="hero-image">
+
+            <img
+                src="https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=900&q=85"
+                alt="Fresh grocery shopping">
+
+        </div>
+
+    </section>
+
+
+    <!-- CATEGORIES SECTION -->
+    <section class="categories section" id="categories">
+
+        <div class="section-heading">
+
+            <span class="section-label">EXPLORE OUR STORE</span>
+
+            <h2>Shop by Category</h2>
+
+            <p>
+                Everything you need for your everyday shopping.
+            </p>
+
+        </div>
+
+        <div class="category-grid">
+
+            <div class="category-card">
+                <div class="category-icon">🥦</div>
+                <h3>Vegetables</h3>
+                <p>Fresh vegetables for healthy meals.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🍎</div>
+                <h3>Fruits</h3>
+                <p>Fresh and delicious seasonal fruits.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🥛</div>
+                <h3>Dairy</h3>
+                <p>Milk, butter, cheese and more.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🌾</div>
+                <h3>Groceries</h3>
+                <p>Rice, pulses, flour and essentials.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🥤</div>
+                <h3>Beverages</h3>
+                <p>Drinks and refreshments for everyone.</p>
+            </div>
+
+            <div class="category-card">
+                <div class="category-icon">🍪</div>
+                <h3>Snacks</h3>
+                <p>Snacks and treats for every moment.</p>
+            </div>
+
+        </div>
+
+        <div class="category-action">
+            <a href="products.html" class="primary-btn">
+                Explore All Products →
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- RECOMMENDATIONS SECTION -->
+    <section class="recommendations section" id="recommendations">
+
+        <div class="section-heading">
+
+            <span class="section-label">SMART SUGGESTIONS</span>
+
+            <h2>Recommended for You</h2>
+
+            <p>
+                Discover products selected for your everyday needs.
+            </p>
+
+        </div>
+
+        <div class="recommendation-grid">
+
+            <div class="recommendation-card">
+
+                <div class="recommendation-image">🍎</div>
+
+                <h3>Fresh Apples</h3>
+
+                <p>Healthy and delicious fruits for your daily diet.</p>
+
+                <h4>₹120 / kg</h4>
+
+                <a href="products.html" class="primary-btn">
+                    Shop Now
+                </a>
+
+            </div>
+
+            <div class="recommendation-card">
+
+                <div class="recommendation-image">🥛</div>
+
+                <h3>Fresh Milk</h3>
+
+                <p>Fresh dairy essentials for everyday nutrition.</p>
+
+                <h4>₹35 / 500ml</h4>
+
+                <a href="products.html" class="primary-btn">
+                    Shop Now
+                </a>
+
+            </div>
+
+            <div class="recommendation-card">
+
+                <div class="recommendation-image">🍌</div>
+
+                <h3>Bananas</h3>
+
+                <p>A tasty and nutritious choice for everyday snacks.</p>
+
+                <h4>₹60 / dozen</h4>
+
+                <a href="products.html" class="primary-btn">
+                    Shop Now
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="category-action">
+            <a href="recommendations.html" class="primary-btn">
+                View AI Recommendations →
+            </a>
+        </div>
+
+    </section>
+
+
+    <!-- AI FEATURES SECTION -->
+    <section class="features section" id="features">
+
+        <div class="section-heading">
+
+            <span class="section-label">POWERED BY INTELLIGENCE</span>
+
+            <h2>Shopping Meets AI</h2>
+
+            <p>
+                Technology that makes shopping smarter for customers and retailers.
+            </p>
+
+        </div>
+
+        <div class="feature-grid">
+
+            <a href="recommendations.html"
+               class="feature-card feature-link">
+
+                <div class="feature-icon">🤖</div>
+
+                <h3>AI Recommendations</h3>
+
+                <p>
+                    Discover products based on your preferences
+                    and shopping patterns.
+                </p>
+
+                <span class="feature-action">
+                    Explore Recommendations →
+                </span>
+
+            </a>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📈</div>
+
+                <h3>Demand Prediction</h3>
+
+                <p>
+                    Analyze sales data to predict future demand
+                    for products.
+                </p>
+
+                <span class="feature-status">
+                    Coming Soon
+                </span>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">📦</div>
+
+                <h3>Smart Inventory</h3>
+
+                <p>
+                    Identify low-stock products and assist
+                    with restocking decisions.
+                </p>
+
+                <span class="feature-status">
+                    Coming Soon
+                </span>
+
+            </div>
+
+            <div class="feature-card">
+
+                <div class="feature-icon">🛒</div>
+
+                <h3>Smart Shopping</h3>
+
+                <p>
+                    Get personalized shopping suggestions
+                    and relevant products.
+                </p>
+
+                <span class="feature-status">
+                    Coming Soon
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="category-action">
+
+            <a href="recommendations.html" class="primary-btn">
+                Explore AI Recommendations →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- ABOUT SECTION -->
+    <section class="about section" id="about">
+
+        <div class="about-content">
+
+            <span class="section-label">ABOUT OUR PLATFORM</span>
+
+            <h2>A smarter way to shop for groceries.</h2>
+
+            <p>
+                SmartMart AI is an intelligent grocery shopping platform
+                designed to improve the online shopping experience through
+                Artificial Intelligence, data analytics and smart inventory
+                management.
+            </p>
+
+            <p>
+                Our goal is to make shopping easier for customers while
+                helping retailers understand demand, manage stock and
+                reduce unnecessary wastage.
+            </p>
+
+            <a href="reg.html" class="primary-btn" id="get-started-btn">
+                Get Started →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <!-- CALL TO ACTION -->
+    <section class="cta">
+
+        <h2>Make your everyday shopping smarter.</h2>
+
+        <p>
+            Discover convenience, freshness and intelligent shopping in one place.
+        </p>
+
+        <a href="products.html" class="primary-btn">
+            Start Shopping →
+        </a>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-brand">
+
+            <h2>SmartMart<span>AI</span></h2>
+
+            <p>Smart Shopping. Smarter Living.</p>
+
+        </div>
+
+        <div class="footer-links">
+
+            <a href="index.html">Home</a>
+            <a href="#categories">Categories</a>
+            <a href="recommendations.html">Recommendations</a>
+            <a href="#features">AI Features</a>
+            <a href="#about">About</a>
+            <a href="login.html" id="footer-login">Login</a>
+
+        </div>
+
+        <p class="copyright">
+            &copy; 2026 SmartMart AI. All rights reserved.
+        </p>
+
+    </footer>
+
+
+    <!-- LOGIN SESSION HANDLING -->
+    <script>
+
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const loginLink = document.getElementById("login-link");
+            const signupLink = document.getElementById("signup-link");
+            const welcomeUser = document.getElementById("welcome-user");
+            const logoutButton = document.getElementById("logout-btn");
+            const getStartedButton = document.getElementById("get-started-btn");
+            const footerLogin = document.getElementById("footer-login");
+
+            const userData = sessionStorage.getItem("smartmart_user");
+
+            if (userData) {
+
+                try {
+
+                    const user = JSON.parse(userData);
+
+                    if (user && user.name) {
+
+                        loginLink.style.display = "none";
+                        signupLink.style.display = "none";
+
+                        welcomeUser.textContent = "Welcome, " + user.name;
+                        welcomeUser.style.display = "inline-block";
+
+                        logoutButton.style.display = "inline-block";
+
+                        getStartedButton.style.display = "none";
+                        footerLogin.style.display = "none";
+
+                    }
+
+                } catch (error) {
+
+                    console.error("Invalid user information:", error);
+
+                    sessionStorage.removeItem("smartmart_user");
+
+                }
+
+            }
+
+            // LOGOUT FUNCTION
+
+            logoutButton.addEventListener("click", function () {
+
+                sessionStorage.removeItem("smartmart_user");
+
+                alert("You have logged out successfully!");
+
+                window.location.href = "index.html";
+
+            });
+
+        });
+
+    </script>
+
+</body>
+</html>
