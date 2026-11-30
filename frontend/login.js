@@ -1,4 +1,7 @@
 
+const API_BASE = "https://smartmart-ai-ubkq.onrender.com";
+const API_URL = `${API_BASE}/api/login`;
+
 document.addEventListener("DOMContentLoaded", function () {
 
     const form = document.getElementById("login-form");
@@ -20,7 +23,8 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
-        const submitButton = form.querySelector('button[type="submit"]');
+        const submitButton =
+            form.querySelector('button[type="submit"]');
 
         const originalText = submitButton.textContent;
 
@@ -29,21 +33,18 @@ document.addEventListener("DOMContentLoaded", function () {
 
         try {
 
-            const response = await fetch(
-                "http://127.0.0.1:5000/api/login",
-                {
-                    method: "POST",
+            const response = await fetch(API_URL, {
+                method: "POST",
 
-                    headers: {
-                        "Content-Type": "application/json"
-                    },
+                headers: {
+                    "Content-Type": "application/json"
+                },
 
-                    body: JSON.stringify({
-                        email: email,
-                        password: password
-                    })
-                }
-            );
+                body: JSON.stringify({
+                    email: email,
+                    password: password
+                })
+            });
 
             const result = await response.json();
 
@@ -62,7 +63,11 @@ document.addEventListener("DOMContentLoaded", function () {
 
             } else {
 
-                alert(result.message || "Invalid email or password.");
+                alert(
+                    result.message ||
+                    result.error ||
+                    "Invalid email or password."
+                );
 
             }
 
@@ -71,7 +76,8 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error("Login Error:", error);
 
             alert(
-                "Unable to connect to the backend. Please check whether Flask is running."
+                "Unable to connect to SmartMart AI server. " +
+                "Please try again later."
             );
 
         } finally {
