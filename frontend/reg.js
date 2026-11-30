@@ -1,5 +1,6 @@
 
-const API_URL = "http://127.0.0.1:5000/api/register";
+const API_BASE = "https://smartmart-ai-ubkq.onrender.com";
+const API_URL = `${API_BASE}/api/register`;
 
 document.addEventListener("DOMContentLoaded", function () {
 
@@ -54,11 +55,13 @@ document.addEventListener("DOMContentLoaded", function () {
             return;
         }
 
+        // Confirm password
         if (password !== confirmPassword) {
             alert("Passwords do not match!");
             return;
         }
 
+        // Terms validation
         if (!terms) {
             alert("Please accept Terms & Conditions.");
             return;
@@ -85,7 +88,7 @@ document.addEventListener("DOMContentLoaded", function () {
             const result = await response.json();
 
             if (!response.ok) {
-                alert(result.message || "Registration failed.");
+                alert(result.message || result.error || "Registration failed.");
                 return;
             }
 
@@ -100,8 +103,8 @@ document.addEventListener("DOMContentLoaded", function () {
             console.error("Registration Error:", error);
 
             alert(
-                "Cannot connect to Flask backend. " +
-                "Check whether the server is running on port 5000."
+                "Unable to connect to SmartMart AI server.\n\n" +
+                "Please check your internet connection or try again later."
             );
 
         } finally {
